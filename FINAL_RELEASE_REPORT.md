@@ -2,6 +2,12 @@
 
 ## Final production release status · December 15, 2026
 
+### Publication
+
+- Main repository: https://github.com/dsumanth444/DeployDoctor-AI
+- Published commit: `5ac40aa` on `main`
+- Private environment files, local databases and credentials are excluded from the repository.
+
 ### Verified locally and remotely
 
 - The operator confirmed credential revocation and replacement.

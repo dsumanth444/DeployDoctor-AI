@@ -2,6 +2,9 @@
 
 ## Final production release assessment · December 15, 2026
 
+- Main GitHub repository: https://github.com/dsumanth444/DeployDoctor-AI
+- Publication commit: `5ac40aa` on `main`
+- Publication: verified; private environment files and local databases are excluded.
 - Credentials: operator confirmed that exposed credentials are revoked and replacements are configured.
 - Hosted read-only investigation: passed for CA467CE8 / run `48248684086`; four agents completed, three verified citations were retained, Guardian supported the low-risk one-file correction, and the patch digest was `78bddf9b60fb13c3d944430ef7316de074fc5f0987d45a94e42bfd582233ab04`.
 - Current source SHA: `b293dbba9a9ea8b89841e3effdf036a87705c879`; only `settings.json` is expected to change `retryLimit` from 2 to 3.
@@ -16,6 +19,8 @@
 - UI: short incident title with full goal, collapsed raw JSON details, improved graph fit, completed-state labels and recovered versus terminal provider states implemented.
 - Final local checks: typecheck passed, build passed, 60 API tests passed, browser journeys passed, MongoDB test passed.
 - GitHub publication and Render/Vercel deployment: not completed; provider authentication and remote deployment permissions remain required.
+- Render probe: candidate `https://deploydoctor-api.onrender.com/api/health` returned HTTP 404, so no backend URL or service deployment is verified.
+- Vercel: CLI authenticated, but frontend production deployment is pending a verified Render HTTPS origin and provider project configuration.
 
 ## Reference-driven application redesign · December 14, 2026
 
