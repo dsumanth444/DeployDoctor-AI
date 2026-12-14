@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: deploydoctor-api
+    runtime: node
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build -w @deploydoctor/api
+    startCommand: npm run start -w @deploydoctor/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: NODE_ENV
+        value: production
+      - key: STORE
+        value: mongo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: REGISTRATION_CODE
+        sync: false
+      - key: DEMO_REPOSITORY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.6-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GITHUB_READ_TOKEN
+        sync: false
+      - key: GITHUB_ISSUE_TOKEN
+        sync: false
+      - key: GITHUB_REMEDIATION_TOKEN
+        sync: false
+      - key: REMEDIATION_REPOSITORIES
+        sync: false
+      - key: REMEDIATION_PATHS
+        sync: false
+      - key: REMEDIATION_APPROVER_IDS
+        sync: false
+      - key: REMEDIATION_REQUIRED_WORKFLOWS
+        sync: false
+      - key: REMEDIATION_REQUIRED_CHECKS
+        sync: false

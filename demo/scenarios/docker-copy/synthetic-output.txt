@@ -1,0 +1,4 @@
+Step 1/2 : FROM scratch
+Step 2/2 : COPY dist/app.txt /srv/app.txt
+ERROR: failed to compute cache key: "/dist/app.txt": not found
+ERROR: failed to solve: missing input for COPY

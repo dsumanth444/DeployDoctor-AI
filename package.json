@@ -1,0 +1,31 @@
+{
+  "name": "deploydoctor-ai",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @deploydoctor/api\" \"npm run dev -w @deploydoctor/web\"",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w @deploydoctor/api",
+    "start": "npm run start -w @deploydoctor/api",
+    "test:browser": "node tests/browser.mjs && tsx tests/review-browser.mjs && tsx tests/remediation-browser.mjs",
+    "test:mongo": "tsx apps/api/test/real-mongo.ts",
+    "test:github": "tsx apps/api/test/public-read.ts",
+    "demo:log": "node scripts/demo-log.mjs",
+    "setup:local": "node scripts/setup-local.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "concurrently": "^9.1.2",
+    "mongodb-memory-server-core": "^10.2.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3"
+  }
+}

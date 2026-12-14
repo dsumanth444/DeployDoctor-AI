@@ -1,0 +1,8 @@
+{
+  "name": "deploydoctor-demo-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:web": "node scripts/build.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+✖ release configuration uses three retries (1.5923ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.6105
+
+✖ failing tests:
+
+test at settings.test.mjs:5:1
+✖ release configuration uses three retries (1.5923ms)
+  AssertionError [ERR_ASSERTION]: release retry limit must match the deployment contract
+  
+  2 !== 3
